@@ -1,0 +1,17 @@
+
+export const COLORS = {
+  EMERALD: '#043927',
+  GOLD: '#FFD700',
+  DEEP_GOLD: '#C5A021',
+  RICH_RED: '#8B0000',
+  SNOW: '#FFFFFF',
+  CANDY_PINK: '#FF69B4'
+};
+
+export const CONFIG = {
+  FOLIAGE_COUNT: 55000,
+  ORNAMENT_COUNT: 200,
+  TREE_HEIGHT: 12,
+  TREE_RADIUS: 5,
+  CHAOS_RADIUS: 18
+};
