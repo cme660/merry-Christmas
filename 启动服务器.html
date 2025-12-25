@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎄 圣诞树服务器启动器</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #0f4c3a, #1a5f4a);
+            color: white;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        .status {
+            font-size: 1.2em;
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .button {
+            display: inline-block;
+            padding: 15px 30px;
+            margin: 10px;
+            background: #2d8f5f;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .button:hover {
+            background: #3da76a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        .info {
+            margin-top: 30px;
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+        .error {
+            color: #ff6b6b;
+            background: rgba(255, 107, 107, 0.1);
+        }
+        .success {
+            color: #51cf66;
+            background: rgba(81, 207, 102, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎄 圣诞树服务器启动器</h1>
+        
+        <div id="status" class="status">
+            正在检查服务器状态...
+        </div>
+        
+        <div>
+            <a href="http://localhost:8080" target="_blank" class="button">
+                🌐 打开圣诞树应用
+            </a>
+            <button onclick="checkServer()" class="button">
+                🔄 刷新状态
+            </button>
+        </div>
+        
+        <div class="info">
+            <p><strong>使用说明：</strong></p>
+            <p>1. 如果服务器未运行，请在命令行中执行：<code>node server.mjs</code></p>
+            <p>2. 或者双击 <code>start-server.bat</code> 文件</p>
+            <p>3. 服务器启动后，点击上方按钮打开应用</p>
+        </div>
+    </div>
+
+    <script>
+        async function checkServer() {
+            const statusDiv = document.getElementById('status');
+            statusDiv.textContent = '正在检查服务器状态...';
+            statusDiv.className = 'status';
+            
+            try {
+                const response = await fetch('http://localhost:8080', { 
+                    method: 'HEAD',
+                    mode: 'no-cors'
+                });
+                statusDiv.textContent = '✅ 服务器正在运行！可以访问应用了';
+                statusDiv.className = 'status success';
+            } catch (error) {
+                statusDiv.textContent = '❌ 服务器未运行，请先启动服务器';
+                statusDiv.className = 'status error';
+            }
+        }
+        
+        // 页面加载时自动检查
+        window.onload = function() {
+            setTimeout(checkServer, 1000);
+        };
+        
+        // 每5秒自动检查一次
+        setInterval(checkServer, 5000);
+    </script>
+</body>
+</html>
